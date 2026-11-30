@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Evidence / Source Card — 1920×1080</title>
+<!--
+  Evidence card: presents a source (news report, document, court record)
+  as evidence for a narrated claim — the documentary replacement for a
+  short-form "chat card". Screenshot goes in the frame on the right;
+  the claim and its attribution sit on the left.
+  Attribution is mandatory: name the source, never present a contested
+  claim as settled fact.
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #101112; overflow: hidden; font-family: Georgia, 'Times New Roman', serif; }
+  #root { position: relative; width: 1920px; height: 1080px; background: #101112;
+          display: flex; align-items: center; padding: 0 110px; gap: 80px; }
+  .text { width: 720px; }
+  .kicker { color: #b8a888; font-size: 26px; letter-spacing: 0.36em; text-transform: uppercase;
+            margin-bottom: 28px; }
+  .claim { color: #f2ede3; font-size: 52px; line-height: 1.25; }
+  .source { color: #cfc9bb; font-size: 30px; font-style: italic; margin-top: 30px; }
+  .frame { flex: 1; height: 700px; background: #1a1c1d; border: 1px solid #34373a;
+           display: flex; align-items: center; justify-content: center; }
+  .frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .frame .placeholder { color: #6d7276; font-size: 28px; font-style: italic; }
+</style>
+</head>
+<body>
+<div id="root" data-duration="7">
+  <div class="text">
+    <div class="kicker">The Record</div>
+    <div class="claim">"The claim, quoted or closely paraphrased."</div>
+    <div class="source">— According to [Source Name], [date]</div>
+  </div>
+  <div class="frame">
+    <!-- Replace with a screenshot/photo you have the right to use -->
+    <div class="placeholder">Source image / document scan</div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from('.text',  { opacity: 0, y: 20, duration: 1.1, ease: 'power2.out' }, 0.3)
+    .from('.frame', { opacity: 0, duration: 1.3, ease: 'power2.out' }, 0.7)
+    .to('#root',    { opacity: 0, duration: 0.8, ease: 'power2.in' }, 6.2);
+  window.__timelines = { main: tl };
+</script>
+</body>
+</html>
