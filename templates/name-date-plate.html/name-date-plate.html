@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Serif Name / Date Plate — 1920×1080</title>
+<!--
+  Lower-third plate for introducing a person, place or date.
+  Serif, left-aligned, sits over footage — keep the footage visible:
+  plate occupies the lower-left, never a full-screen takeover.
+  Hold 4–5s: long enough to read, then a clean fade.
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: transparent; overflow: hidden; font-family: Georgia, 'Times New Roman', serif; }
+  #root { position: relative; width: 1920px; height: 1080px; }
+  .plate { position: absolute; left: 110px; bottom: 96px; border-left: 3px solid #b8a888;
+           padding: 6px 0 6px 28px; }
+  .name { color: #f2ede3; font-size: 54px; line-height: 1.1;
+          text-shadow: 0 2px 14px rgba(0,0,0,.65); }
+  .detail { color: #d8d2c4; font-size: 32px; font-style: italic; margin-top: 8px;
+            text-shadow: 0 2px 12px rgba(0,0,0,.65); }
+</style>
+</head>
+<body>
+<div id="root" data-duration="5">
+  <div class="plate">
+    <div class="name">Person's Name</div>
+    <div class="detail">Role or place · Date</div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.from('.plate', { opacity: 0, x: -18, duration: 0.9, ease: 'power2.out' }, 0.3)
+    .to('.plate',   { opacity: 0, duration: 0.7, ease: 'power2.in' }, 4.3);
+  window.__timelines = { main: tl };
+</script>
+</body>
+</html>
